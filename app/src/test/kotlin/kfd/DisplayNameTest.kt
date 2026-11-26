@@ -13,4 +13,19 @@ class DisplayNameTest {
     fun handlesNull() {
         assertEquals("Гость", displayName(null))
     }
+
+    @Test
+    fun trimsName() {
+        assertEquals("Анна", displayName(" Анна "))
+    }
+
+    @Test
+    fun returnsGuestForEmptyName() {
+        assertEquals("Гость", displayName(""))
+    }
+
+    @Test
+    fun returnsGuestForBlankName() {
+        assertEquals("Гость", displayName(" "))
+    }
 }
