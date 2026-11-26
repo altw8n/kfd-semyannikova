@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    application
 }
 
 kotlin {
@@ -14,7 +15,16 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+
     testLogging {
         events("passed", "skipped", "failed")
     }
+}
+
+application {
+    mainClass.set("kfd.analyzer.MainKt")
+}
+
+tasks.named<JavaExec>("run") {
+    workingDir(rootProject.projectDir)
 }
